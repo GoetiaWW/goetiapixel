@@ -1,0 +1,4 @@
+interface:
+  display_name: "Goetia Pixel"
+  short_description: "Refine product cards and measure loading speed"
+  default_prompt: "Use $goetiapixel to review my product cards and loading performance before making changes."

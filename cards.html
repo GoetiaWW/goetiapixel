@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goetia Pixel · Product cards</title>
+<style>
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Regular"),local("thmanyahsans-Regular");font-weight:400}
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Medium"),local("thmanyahsans-Medium");font-weight:500}
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Bold"),local("thmanyahsans-Bold");font-weight:700}
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Black"),local("thmanyahsans-Black");font-weight:900}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.45 Thmanyah,"Segoe UI",sans-serif;color:#f4eedf;background:#041712;color-scheme:dark}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,p{margin:0}
+main{max-width:960px;margin:auto;padding:clamp(20px,5vw,60px)}
+header,nav,figure,.brand{display:flex;align-items:center}
+header{justify-content:space-between;flex-wrap:wrap;gap:16px;border-bottom:1px solid #315048;padding-bottom:22px}
+h1{font-size:1.75rem;letter-spacing:-.035em;color:#e9c380}
+nav{gap:4px}
+button{min-height:44px;padding:0 .85em;border-radius:25px;color:#d1dfd7}
+button[aria-pressed=true]{color:#112f25;background:#ebc781}
+figure{gap:8%;margin:40px 0;align-items:end;justify-content:center}
+article{width:52%;min-width:0}
+.compact{width:34%}
+.watch{display:block;width:100%;height:auto;border-radius:10px}
+.brand{display:inline-flex;gap:6px;color:#f6d28c;font-weight:700;font-size:1.25rem;margin-bottom:14px;letter-spacing:-.03em}
+.brand img{width:34px;height:34px;object-fit:contain}
+h2{font-size:1.75rem;font-weight:600;line-height:1.25;margin:18px 0 6px}
+.compact h2{font-size:1.0625rem}
+.price{font-weight:400;font-size:.875rem;line-height:1.5}
+small{display:block;color:#a1bdb3;margin-top:15px;font-size:.875rem;direction:ltr;text-align:start}
+footer{color:#a1bdb3;border-top:1px solid #315048;padding-top:16px}
+@media(max-width:600px){figure{align-items:start;gap:30px;flex-direction:column}article{width:100%}.compact{width:74%}header{justify-content:center}button{padding:0 .65em}}
+</style>
+<main>
+<header><h1>Goetia Pixel</h1><nav aria-label="Example market">
+<button aria-pressed="true">US</button><button aria-pressed="false">Kuwait</button><button aria-pressed="false" lang="ar">العربية</button>
+</nav></header>
+<figure>
+<article>
+  <div class="brand" dir="ltr"><img src="assets/goetia.png" alt="">Goetia</div>
+  <img class="watch" src="assets/watch.webp" width="880" height="880" alt="">
+  <h2>Meridian 38</h2><p class="price"><bdi>$1199</bdi></p>
+  <small>28px / 600　·　14px / 400</small>
+</article>
+<article class="compact">
+  <div class="brand" dir="ltr"><img src="assets/goetia.png" alt="">Goetia</div>
+  <img class="watch" src="assets/watch.webp" width="880" height="880" alt="">
+  <h2>Meridian 38</h2><p class="price"><bdi>$1199</bdi></p>
+  <small>17px / 600　·　14px / 400</small>
+</article>
+</figure>
+<footer>Sample prices for comparing layouts. Each market has its own example amount.</footer>
+</main>
+<script>
+  const buttons = document.querySelectorAll('button');
+  buttons.forEach((button,index) => button.onclick = () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    const ar = index === 2;
+    const grid = document.querySelector('figure');
+    grid.dir = ar ? 'rtl' : 'ltr';
+    grid.lang = ar ? 'ar' : 'en';
+    grid.querySelectorAll('h2').forEach(name => name.textContent = ar ? 'ميريديان ٣٨' : 'Meridian 38');
+    grid.querySelectorAll('bdi').forEach(price => price.textContent = ['$1199','KWD 369.900','٣٦٩٫٩٠٠ د.ك'][index]);
+    const footer = document.querySelector('footer');
+    footer.dir = grid.dir;
+    footer.lang = grid.lang;
+    footer.textContent = ar ? 'أسعار تجريبية لمقارنة التصميم. لكل سوق سعر افتراضي مستقل.' : 'Sample prices for comparing layouts. Each market has its own example amount.';
+  });
+</script>
+</html>
